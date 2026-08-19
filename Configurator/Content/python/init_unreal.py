@@ -1,0 +1,1 @@
+import variant_manager_importer

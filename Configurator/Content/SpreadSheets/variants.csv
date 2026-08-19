@@ -1,0 +1,7 @@
+VariantSet,Variant,Actor,Property,Value,CapturePath
+Paint,Red,BP_Car,CarMesh.OverrideMaterials[0],/Game/Material/Car_Materials/M_Red,DefaultSceneRoot / CarMesh / Material[0]
+Paint,Blue,BP_Car,CarMesh.OverrideMaterials[0],/Game/Material/Car_Materials/M_Blue,DefaultSceneRoot / CarMesh / Material[0]
+Paint,Black,BP_Car,CarMesh.OverrideMaterials[0],/Game/Material/Car_Materials/M_Black,DefaultSceneRoot / CarMesh / Material[0]
+Paint,White,BP_Car,CarMesh.OverrideMaterials[0],/Game/Material/Car_Materials/M_White,DefaultSceneRoot / CarMesh / Material[0]
+Wheel,W_Gold,BP_Car,CarMesh.OverrideMaterials[0],/Game/Material/Car_Materials/M_Black,DefaultSceneRoot / CarMesh / Material[5]
+Wheel,W_Black,BP_Car,CarMesh.OverrideMaterials[0],/Game/Material/Car_Materials/M_Blue,DefaultSceneRoot / CarMesh / Material[5]

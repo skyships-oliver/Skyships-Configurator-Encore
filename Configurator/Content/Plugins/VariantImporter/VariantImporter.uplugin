@@ -1,0 +1,11 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0",
+    "FriendlyName": "Variant Importer",
+    "Description": "CSV-based Variant Manager importer with GUI.",
+    "Category": "Editor",
+    "Modules": [],
+    "EnabledByDefault": true,
+    "CanContainContent": true
+}

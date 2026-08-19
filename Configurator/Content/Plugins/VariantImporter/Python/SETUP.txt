@@ -1,0 +1,101 @@
+SETUP
+
+Enable these Unreal Engine plugins:
+
+Python Editor Script Plugin
+
+Editor Scripting Utilities
+
+Variant Manager Content
+
+Copy the Python script into: Content/Python/
+
+Create or edit: Content/Python/init_unreal.py
+
+Add this line: import variant_manager_importer
+
+This registers the Blueprint function: Import Variants From Csv Path
+
+To run directly from Unreal's Python console, paste the following command into the Python console inside the Unreal Editor:
+
+import variant_manager_importer as vmi vmi.import_variants_from_csv("E:/Skyships/Configurator/ConfiguratorTemplate_Skyships/ConfiguratorTemplate/Content/VehicleData/variants.csv")
+
+WHAT THIS COMMAND DOES:
+
+Loads the CSV file located at the path you provide.
+
+Creates or updates a LevelVariantSets asset.
+
+Creates Variant Sets and Variants if they do not exist.
+
+Binds actors by their World Outliner label.
+
+Applies property values to those actors.
+
+Captures those properties into the Variant Manager system.
+
+CSV FORMAT
+
+Your CSV must include a header row with these columns:
+
+VariantSet   - Name of the Variant Set (created if missing) Variant      - Name of the Variant (created if missing) Actor        - Actor label as shown in the World Outliner Property     - Property path to capture (supports dotted paths and array indices) Value        - Value to assign CapturePath  - (Optional but recommended) exact capturable path Unreal expects
+
+Examples of Property paths: bHidden RelativeLocation StaticMeshComponent.StaticMesh StaticMeshComponent.OverrideMaterials[0]
+
+Value type rules: bool          -> "true" / "false" int / float   -> numbers Vector        -> "x,y,z" Rotator       -> "pitch,yaw,roll" LinearColor   -> "r,g,b,a" Object ref    -> asset path starting with "/Game/" other         -> raw string
+
+Multiple rows with the same VariantSet + Variant accumulate into one Variant.
+
+CAPTURE PATH
+
+If CapturePath is missing, the importer logs an error and skips the row.
+
+To list valid capture paths for an actor: import variant_manager_importer as vmi vmi.list_capturable_properties("ActorLabel")
+
+HOW THE IMPORTER WORKS
+
+For each CSV row:
+
+Find or create the Variant Set
+
+Find or create the Variant
+
+Bind the actor
+
+Resolve the property path (supports dotted paths and array indices)
+
+Infer the value type and apply it to the actor
+
+Capture the property using Unreal's VariantManagerLibrary
+
+Save the LevelVariantSets asset
+
+At the end, the script logs:
+
+Number of captured properties
+
+Number of skipped rows
+
+Asset path
+
+NOTES / LIMITATIONS
+
+Actors must already exist in the open level.
+
+Re-running the importer updates existing variants instead of duplicating.
+
+Indexed array capture paths (e.g., OverrideMaterials[0]) are applied correctly, but Unreal captures the whole array property.
+
+Function Callers cannot be set via this API.
+
+DEFAULT ASSET LOCATION
+
+If not specified, the importer creates: /Game/Variants/ImportedVariants
+
+You can override both asset name and asset path when calling the function.
+
+BLUEPRINT ACCESS
+
+The importer exposes a Blueprint function: Import Variants From Csv Path
+
+Useful for Editor Utility Widgets or custom tools.
